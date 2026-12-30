@@ -184,7 +184,7 @@ function card(it){
     <div class="tags"><span class="tag type">${esc(tname(e.event_type))}</span>${(e.secondary_event_types||[]).map(s=>`<span class="tag sec">${esc(tname(s))}</span>`).join("")}</div>
     <div class="kv">Objects: <b>${esc(e.objects.join(", ")||"-")}</b></div>
     <div class="kv">Materials: <b>${esc(e.materials.join(", ")||"-")}</b></div>
-    <div class="kv">Capture rate: <b>${esc(f)}</b>${e.notable_numbers.length?" · "+esc(e.notable_numbers.join("; ")):""}</div>
+    <div class="kv">Capture rate: <b>${esc(f)}</b>${e.notable_numbers.length?"<div class='kv'>Numbers stated: <b>"+esc(e.notable_numbers.join("; "))+"</b></div>":""}</div>
     <div class="kv">Time: <b>${fmt(e.start_s)} - ${fmt(e.end_s)}</b> · confidence <b>${e.confidence==null?"-":e.confidence}</b> · from <b>${esc(e.label_source)}</b> · footage check: <b>${v.footage_checked?"done":"not yet"}</b></div>
     <span class="q ${v.label_quality}">${esc(qname(v.label_quality))}</span>${chaps}
   </div></div>`;

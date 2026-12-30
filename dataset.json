@@ -1,6 +1,6 @@
 {
  "name": "The Slow Mo Guys physics dataset (LVPM)",
- "generated_at": "2026-12-30T02:42:07+01:00",
+ "generated_at": "2026-12-30T02:43:34+01:00",
  "channel": "https://www.youtube.com/@theslowmoguys",
  "event_types": [
   "collision_impact",
@@ -26,7 +26,7 @@
   "videos_pending": 0,
   "videos_with_description": 358,
   "videos_with_chapters": 195,
-  "videos_with_transcript": 21,
+  "videos_with_transcript": 23,
   "physics_videos": 364,
   "non_physics_videos": 13,
   "events_total": 861,
@@ -48,8 +48,8 @@
    "bounce": 8
   },
   "label_quality_videos": {
-   "transcript": 21,
-   "chapters": 175,
+   "transcript": 23,
+   "chapters": 173,
    "title_description": 181
   },
   "event_label_source": {
@@ -6754,43 +6754,43 @@
   },
   {
    "video_id": "cQ9jA9Fa914",
-   "title": "Massive 1 Inch WIDE bullet at 200,000 FPS - The Slow Mo Guys / @Kentucky Ballistics",
+   "title": "Massive 1 Inch WIDE bullet at 200,000 FPS - The Slow Mo Guys / @KentuckyBallistics",
    "url": "https://www.youtube.com/watch?v=cQ9jA9Fa914",
    "tab": "videos",
    "duration_s": 896,
    "upload_date": "2024-08-28",
-   "view_count": 2200000,
-   "description": "Gav and Dan are back in Kentucky to fire Scott's 4 Bore rifle. How will Dan cope with 200lbs of recoil heading into his shoulder?\nKentucky Ballistics -    / @kentuckyballistics  \n\nThanks to Austin for the additional slow mo footage on the Wave camera!\nInstagram -   / theslowmoguys  \nTik Tok -   / theslowmoguys  ",
+   "view_count": 2263833,
+   "description": "Gav and Dan are back in Kentucky to fire Scott's 4 Bore rifle. How will Dan cope with 200lbs of recoil heading into his shoulder?\nKentucky Ballistics - https://www.youtube.com/@KentuckyBallistics\n\nThanks to Austin for the additional slow mo footage on the Wave camera!\nInstagram - https://www.instagram.com/theslowmoguys\nTik Tok - https://www.tiktok.com/@theslowmoguys",
    "chapters": [
     {
      "start": 0.0,
      "title": "Introduction to the 4-bore"
     },
     {
-     "start": 52.1,
+     "start": 52.0,
      "title": "Firing the 30-06 baseline"
     },
     {
-     "start": 152.8,
+     "start": 152.0,
      "title": "Firing the 4-bore rifle"
     },
     {
-     "start": 262.2,
+     "start": 262.0,
      "title": "4-bore slow motion analysis"
     },
     {
-     "start": 428.0,
+     "start": 427.0,
      "title": "Ballistics gel test"
     },
     {
-     "start": 632.8,
+     "start": 632.0,
      "title": "Steel target destruction"
     }
    ],
-   "has_transcript": false,
+   "has_transcript": true,
    "thumbnail": "https://i.ytimg.com/vi/cQ9jA9Fa914/hqdefault.jpg",
    "label_status": "labeled",
-   "label_quality": "chapters",
+   "label_quality": "transcript",
    "is_physics_event": true,
    "video_summary": "A .30-06 provides a recoil comparison for a 4-bore rifle fired at gelatin and steel.",
    "events": [
@@ -6902,36 +6902,36 @@
    "title": "Giant 6ft Balloon Popping in Ultra Slow Motion - 82,000FPS - The Slow Mo Guys",
    "url": "https://www.youtube.com/watch?v=40DP2_Qim_U",
    "tab": "videos",
-   "duration_s": 645,
+   "duration_s": 644,
    "upload_date": "2024-07-27",
-   "view_count": 967000,
-   "description": "Gav and Dan return with this year's giant balloon video, where the puns are much worse and the slow mo is much slower. \nDan falling on a balloon raw clip -    • Dan Jumping on a Giant Balloon for over an...  \nInstagram -   / theslowmoguys  \nTik Tok -   / theslowmoguys  \n\nHappy Julyiant Balloon\nGiant 6ft Balloon Popping in Ultra Slow Motion - 82,000FPS - The Slow Mo Guys",
+   "view_count": 967546,
+   "description": "Gav and Dan return with this year's giant balloon video, where the puns are much worse and the slow mo is much slower. \nDan falling on a balloon raw clip - https://www.youtube.com/watch?v=XOJa73CBdjs\nInstagram - https://www.instagram.com/theslowmoguys\nTik Tok - https://www.tiktok.com/@theslowmoguys\n\nHappy Julyiant Balloon\nGiant 6ft Balloon Popping in Ultra Slow Motion - 82,000FPS - The Slow Mo Guys",
    "chapters": [
     {
      "start": 0.0,
      "title": "Returning for balloon season"
     },
     {
-     "start": 66.6,
+     "start": 66.0,
      "title": "First attempt and analysis"
     },
     {
-     "start": 179.5,
+     "start": 179.0,
      "title": "Second attempt and replay"
     },
     {
-     "start": 319.4,
+     "start": 319.0,
      "title": "Analyzing high-speed footage"
     },
     {
-     "start": 412.5,
+     "start": 412.0,
      "title": "Closeup shot and conclusion"
     }
    ],
-   "has_transcript": false,
+   "has_transcript": true,
    "thumbnail": "https://i.ytimg.com/vi/40DP2_Qim_U/hqdefault.jpg",
    "label_status": "labeled",
-   "label_quality": "chapters",
+   "label_quality": "transcript",
    "is_physics_event": true,
    "video_summary": "A giant balloon deforms and bursts in slow motion.",
    "events": [
@@ -6983,7 +6983,7 @@
     {
      "video_id": "40DP2_Qim_U",
      "start_s": 412.0,
-     "end_s": 645.0,
+     "end_s": 644,
      "event_type": "burst",
      "secondary_event_types": [
       "deformation"
@@ -7016,17 +7016,17 @@
    "title": "Molten Salt Explosion at 82,000 FPS - The Slow Mo Guys",
    "url": "https://www.youtube.com/watch?v=_ZaLmIh4-Qg",
    "tab": "videos",
-   "duration_s": 568,
+   "duration_s": 567,
    "upload_date": "2024-07-15",
-   "view_count": 3300000,
-   "description": "Nothing like turning what is usually on my chips into a slow motion exploding liquid! Gav and Dan film a classic backyard scientist experiment at 82,000fps. Watch the original video here -    • Pouring Molten salt into Water - Explosion!  \n\nInstagram -   / theslowmoguys  \nTik Tok -   / theslowmoguys  \n\nMolten Salt Explosion at 82,000 FPS - The Slow Mo Guys",
+   "view_count": 3331849,
+   "description": "Nothing like turning what is usually on my chips into a slow motion exploding liquid! Gav and Dan film a classic backyard scientist experiment at 82,000fps. Watch the original video here - https://youtu.be/PDRWQUUUCF0?si=s9WAwmrCfmzUBd2D\n\nInstagram - https://www.instagram.com/theslowmoguys\nTik Tok - https://www.tiktok.com/@theslowmoguys\n\nMolten Salt Explosion at 82,000 FPS - The Slow Mo Guys",
    "chapters": [
     {
      "start": 0.0,
      "title": "Setting up the experiment"
     },
     {
-     "start": 129.0,
+     "start": 128.0,
      "title": "First pour and destruction"
     },
     {
