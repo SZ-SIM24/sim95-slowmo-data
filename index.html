@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Mo Guys physics dataset</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--txt:#e8eaf0;--mut:#9aa3b2;--acc:#ffb020}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 16px 8px;max-width:1400px;margin:auto}
+h1{margin:0 0 4px;font-size:24px}
+.sub{color:var(--mut);font-size:14px}
+.sub a,footer a{color:#9cc3ff}
+.totals{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:110px}
+.tot b{display:block;font-size:20px}
+.tot span{color:var(--mut);font-size:12px}
+.bars{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.bar{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--txt)}
+.bar.on{border-color:var(--acc);color:var(--acc)}
+.filters{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.96);border-bottom:1px solid var(--line);padding:10px 16px}
+.frow{max-width:1400px;margin:auto;display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:8px}
+.frow input,.frow select{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:14px}
+.frow button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.count{max-width:1400px;margin:6px auto 0;color:var(--mut);font-size:13px}
+main{max-width:1400px;margin:auto;padding:12px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:46% 1fr}
+.media{position:relative;background:#000;aspect-ratio:16/9;cursor:pointer;align-self:start}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media iframe{width:100%;height:100%;border:0;display:block}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.play i{width:52px;height:36px;border-radius:10px;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-style:normal}
+.play i:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.tstamp{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);border-radius:6px;padding:1px 6px;font-size:12px}
+.info{padding:10px 12px;min-width:0}
+.vt{font-size:13px;color:var(--mut);margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vt a{color:var(--mut)}
+.lab{font-weight:600;font-size:15px;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.tag{font-size:12px;border-radius:6px;padding:1px 7px;background:#232834;border:1px solid var(--line)}
+.tag.type{background:#3a2c0c;border-color:#6b4f12;color:#ffd27a}
+.tag.sec{opacity:.8}
+.kv{font-size:12.5px;color:var(--mut);margin-top:3px}
+.kv b{color:var(--txt);font-weight:500}
+.q{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 6px;margin-top:6px}
+.q.transcript{background:#0f3b2a;color:#7ee2b8}
+.q.chapters{background:#1d2f4d;color:#9cc3ff}
+.q.title_description{background:#3b2a1a;color:#f0b27a}
+.q.pending{background:#2b2f38;color:#c3c8d2}
+.chap{font-size:12px;color:var(--mut);margin-top:4px}
+.chap a{color:#9cc3ff;text-decoration:none;margin-right:6px;display:inline-block}
+.more{grid-column:1/-1;text-align:center;padding:10px}
+.more button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px 18px;cursor:pointer}
+footer{max-width:1400px;margin:auto;padding:0 16px 30px;color:var(--mut);font-size:12.5px}
+@media (max-width:900px){.frow{grid-template-columns:1fr 1fr 1fr}.frow input{grid-column:1/-1}}
+@media (max-width:640px){main{grid-template-columns:1fr}.card{grid-template-columns:1fr}.frow{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Slow Mo Guys physics dataset</h1>
+  <div class="sub">Real-world physics events from <a href="https://www.youtube.com/@theslowmoguys">The Slow Mo Guys</a>, labeled for LVPM. Each card is one event, and the video plays from the event start. Labels come from titles, descriptions, chapters and transcripts, and have not been checked against the footage yet. <span id="gen"></span></div>
+  <div class="totals" id="totals"></div>
+  <div class="bars" id="typebars"></div>
+</header>
+<div class="filters">
+  <div class="frow">
+    <input id="q" type="search" placeholder="Search title, label, object, material...">
+    <select id="ftype"><option value="">All event types</option></select>
+    <select id="fmat"><option value="">All materials</option></select>
+    <select id="fobj"><option value="">All objects</option></select>
+    <select id="ffps"><option value="">Any frame rate</option><option value="stated">Frame rate stated</option><option value="none">Frame rate not stated</option><option value="1k">1,000 fps or more</option><option value="10k">10,000 fps or more</option><option value="100k">100,000 fps or more</option></select>
+    <select id="fver"><option value="">All label states</option><option value="labeled">Labeled</option><option value="transcript">Transcript-backed</option><option value="chapters">Chapter-based</option><option value="title_description">Title/description only</option><option value="checked">Checked against footage</option><option value="pending">Labels pending</option><option value="nonphys">Labeled, no physics event</option></select>
+    <button id="reset">Reset</button>
+  </div>
+  <div class="count" id="count"></div>
+</div>
+<main id="grid"></main>
+<footer id="foot"></footer>
+<script>
+const PAGE = 40;
+let DS = null, ITEMS = [], shown = PAGE;
+const $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, Math.floor(s||0)); const m = Math.floor(s/60), r = s%60; return m + ":" + String(r).padStart(2,"0"); };
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tname = t => (t||"").replace(/_/g," ");
+
+function buildItems(){
+  const items = [];
+  for (const v of DS.videos){
+    if (v.label_status === "pending"){ items.push({kind:"pending", v}); continue; }
+    if (!v.events.length){ items.push({kind:"noevent", v}); continue; }
+    v.events.forEach((e,i) => items.push({kind:"event", v, e, i}));
+  }
+  return items;
+}
+
+function totals(){
+  const s = DS.stats;
+  const t = [
+    [s.videos_total, "videos on the channel"],
+    [s.videos_labeled, "videos labeled"],
+    [s.videos_pending, "labels pending"],
+    [s.physics_videos, "videos with a physics event"],
+    [s.events_total, "labeled events"],
+    [s.videos_with_transcript, "videos with transcript"],
+  ];
+  $("totals").innerHTML = t.map(x => `<div class="tot"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  $("typebars").innerHTML = Object.entries(s.event_types).map(([k,n]) => `<span class="bar" data-t="${k}">${esc(tname(k))} ${n}</span>`).join("");
+  $("gen").textContent = "Last built " + (DS.generated_at||"").replace("T"," ").slice(0,16) + ".";
+  const pc = DS.pilot_footage_check;
+  $("foot").innerHTML = (pc ? "Footage check: " + esc(pc.status) + ". " + esc(pc.reason||"") + " " : "") +
+    "Videos are embedded from YouTube and stay on YouTube; nothing is re-hosted here. For internal research use. <a href='dataset.json'>dataset.json</a>";
+}
+
+function fillSelects(){
+  const types = DS.event_types, mats = new Map(), objs = new Map();
+  for (const it of ITEMS){ if (it.kind!=="event") continue;
+    it.e.materials.forEach(m => mats.set(m,(mats.get(m)||0)+1));
+    it.e.objects.forEach(o => objs.set(o,(objs.get(o)||0)+1)); }
+  $("ftype").innerHTML += types.map(t => `<option value="${t}">${esc(tname(t))}</option>`).join("");
+  const opts = m => [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,n]) => `<option value="${esc(k)}">${esc(k)} (${n})</option>`).join("");
+  $("fmat").innerHTML += opts(mats);
+  $("fobj").innerHTML += opts(objs);
+}
+
+function fpsOf(it){
+  if (it.kind!=="event") return null;
+  if (it.e.capture_fps) return it.e.capture_fps;
+  const f = it.v.video_capture_fps||[];
+  return f.length ? Math.max(...f) : null;
+}
+
+function matches(it){
+  const q = $("q").value.trim().toLowerCase();
+  const ft = $("ftype").value, fm = $("fmat").value, fo = $("fobj").value, ff = $("ffps").value, fv = $("fver").value;
+  const v = it.v, e = it.e;
+  if (fv === "pending" && it.kind !== "pending") return false;
+  if (fv === "nonphys" && it.kind !== "noevent") return false;
+  if (fv === "labeled" && it.kind === "pending") return false;
+  if (["transcript","chapters","title_description"].includes(fv) && (it.kind === "pending" || v.label_quality !== fv)) return false;
+  if (fv === "checked" && !v.footage_checked) return false;
+  if (ft && !(e && (e.event_type === ft || (e.secondary_event_types||[]).includes(ft)))) return false;
+  if (fm && !(e && e.materials.includes(fm))) return false;
+  if (fo && !(e && e.objects.includes(fo))) return false;
+  if (ff){
+    const f = fpsOf(it);
+    if (ff === "stated" && !f) return false;
+    if (ff === "none" && (f || it.kind !== "event")) return false;
+    if (ff === "1k" && !(f >= 1000)) return false;
+    if (ff === "10k" && !(f >= 10000)) return false;
+    if (ff === "100k" && !(f >= 100000)) return false;
+  }
+  if (q){
+    const hay = [v.title, v.video_summary, v.description, e && e.label, e && e.event_type, e && (e.objects||[]).join(" "), e && (e.materials||[]).join(" "), (v.chapters||[]).map(c=>c.title).join(" ")].join(" ").toLowerCase();
+    if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function media(v, start, end){
+  const ts = start!=null ? `<span class="tstamp">${fmt(start)}${end!=null?" - "+fmt(end):""}</span>` : "";
+  return `<div class="media" data-id="${v.video_id}" data-start="${start!=null?Math.floor(start):0}" data-end="${end!=null?Math.ceil(end):""}"><img loading="lazy" src="${v.thumbnail}" alt=""><div class="play"><i></i></div>${ts}</div>`;
+}
+
+function qname(q){ return {transcript:"transcript-backed label", chapters:"chapter-based label", title_description:"title/description-only label"}[q] || q || ""; }
+
+function card(it){
+  const v = it.v;
+  const title = `<div class="vt" title="${esc(v.title)}"><a href="${v.url}" target="_blank" rel="noopener">${esc(v.title)}</a>${v.upload_date?" · "+esc(v.upload_date):""}</div>`;
+  if (it.kind === "pending"){
+    return `<div class="card">${media(v,null,null)}<div class="info">${title}<div class="lab">Labels pending</div><div class="kv">${v.description ? "Description fetched; waiting for labeling." : "Waiting for the description and chapters to be fetched."}</div><span class="q pending">labels pending</span></div></div>`;
+  }
+  if (it.kind === "noevent"){
+    return `<div class="card">${media(v,0,null)}<div class="info">${title}<div class="lab">No physics event labeled</div><div class="kv">${esc(v.video_summary)}</div><span class="q ${v.label_quality}">${esc(qname(v.label_quality))}</span></div></div>`;
+  }
+  const e = it.e;
+  const f = e.capture_fps ? `${Number(e.capture_fps).toLocaleString()} fps` : ((v.video_capture_fps||[]).length ? "video: " + v.video_capture_fps.map(x=>Number(x).toLocaleString()).join(", ") + " fps" : "not stated");
+  const chaps = (v.chapters||[]).length ? `<div class="chap">Chapters: ${v.chapters.map(c=>`<a href="#" data-seek="${Math.floor(c.start)}">${fmt(c.start)} ${esc(c.title)}</a>`).join("")}</div>` : "";
+  return `<div class="card">${media(v,e.start_s,e.end_s)}<div class="info">${title}
+    <div class="lab">${esc(e.label)}</div>
+    <div class="tags"><span class="tag type">${esc(tname(e.event_type))}</span>${(e.secondary_event_types||[]).map(s=>`<span class="tag sec">${esc(tname(s))}</span>`).join("")}</div>
+    <div class="kv">Objects: <b>${esc(e.objects.join(", ")||"-")}</b></div>
+    <div class="kv">Materials: <b>${esc(e.materials.join(", ")||"-")}</b></div>
+    <div class="kv">Capture rate: <b>${esc(f)}</b>${e.notable_numbers.length?" · "+esc(e.notable_numbers.join("; ")):""}</div>
+    <div class="kv">Time: <b>${fmt(e.start_s)} - ${fmt(e.end_s)}</b> · confidence <b>${e.confidence==null?"-":e.confidence}</b> · from <b>${esc(e.label_source)}</b> · footage check: <b>${v.footage_checked?"done":"not yet"}</b></div>
+    <span class="q ${v.label_quality}">${esc(qname(v.label_quality))}</span>${chaps}
+  </div></div>`;
+}
+
+function render(){
+  const list = ITEMS.filter(matches);
+  const ev = list.filter(x=>x.kind==="event").length;
+  $("count").textContent = `${list.length} cards shown (${ev} events, ${list.filter(x=>x.kind==="pending").length} pending videos, ${list.filter(x=>x.kind==="noevent").length} without a physics event)`;
+  let html = list.slice(0, shown).map(card).join("");
+  if (list.length > shown) html += `<div class="more"><button id="morebtn">Show more (${list.length - shown} left)</button></div>`;
+  $("grid").innerHTML = html;
+  document.querySelectorAll(".bar").forEach(b => b.classList.toggle("on", b.dataset.t === $("ftype").value));
+}
+
+function play(el, start){
+  const id = el.dataset.id, s = start!=null ? start : el.dataset.start, e = el.dataset.end;
+  let src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${s}&rel=0&playsinline=1`;
+  if (e && start==null) src += `&end=${e}`;
+  el.innerHTML = `<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  el.style.cursor = "default";
+}
+
+document.addEventListener("click", ev => {
+  const seek = ev.target.closest("a[data-seek]");
+  if (seek){ ev.preventDefault(); play(seek.closest(".card").querySelector(".media"), +seek.dataset.seek); return; }
+  const m = ev.target.closest(".media");
+  if (m && !m.querySelector("iframe")){ play(m); return; }
+  if (ev.target.id === "morebtn"){ shown += PAGE; render(); return; }
+  const bar = ev.target.closest(".bar");
+  if (bar){ $("ftype").value = $("ftype").value === bar.dataset.t ? "" : bar.dataset.t; shown = PAGE; render(); }
+});
+["q","ftype","fmat","fobj","ffps","fver"].forEach(id => $(id).addEventListener("input", () => { shown = PAGE; render(); }));
+$("reset").onclick = () => { ["q","ftype","fmat","fobj","ffps","fver"].forEach(id => $(id).value = ""); shown = PAGE; render(); };
+
+fetch("dataset.json", {cache:"no-store"}).then(r => r.json()).then(d => { DS = d; ITEMS = buildItems(); totals(); fillSelects(); render(); })
+  .catch(err => { $("grid").innerHTML = "<p>Could not load dataset.json: " + esc(err) + "</p>"; });
+</script>
+</body>
+</html>
