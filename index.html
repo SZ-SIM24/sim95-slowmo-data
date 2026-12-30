@@ -93,7 +93,8 @@ function buildItems(){
     if (!v.events.length){ items.push({kind:"noevent", v}); continue; }
     v.events.forEach((e,i) => items.push({kind:"event", v, e, i}));
   }
-  return items;
+  const rank = {event:0, noevent:1, pending:2};
+  return items.map((x,i)=>[x,i]).sort((a,b)=>rank[a[0].kind]-rank[b[0].kind]||a[1]-b[1]).map(x=>x[0]);
 }
 
 function totals(){
